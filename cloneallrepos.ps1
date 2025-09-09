@@ -36,8 +36,8 @@ $headers = @{
 }
 
 # Base URLs
-$repoApiUrl = "https://dev.azure.com/$Organization/$([System.Web.HttpUtility]::UrlEncode($Project))/_apis/git/repositories?api-version=7.1-preview.1"
-$wikiApiUrl = "https://dev.azure.com/$Organization/$([System.Web.HttpUtility]::UrlEncode($Project))/_apis/wiki/wikis?api-version=7.1-preview.1"
+$repoApiUrl = "https://dev.azure.com/$Organization/$([System.Net.WebUtility]::UrlEncode($Project))/_apis/git/repositories?api-version=7.1-preview.1"
+$wikiApiUrl = "https://dev.azure.com/$Organization/$([System.Net.WebUtility]::UrlEncode($Project))/_apis/wiki/wikis?api-version=7.1-preview.1"
 
 # Validate PAT
 try {
@@ -57,7 +57,7 @@ foreach ($repo in $repos) {
     $remoteUrl = $repo.remoteUrl   # HTTPS remote URL
 
     # Check repo status (enabled?)
-    $repoCheckUrl = "https://dev.azure.com/$Organization/$([System.Web.HttpUtility]::UrlEncode($Project))/_apis/git/repositories/$repoName?api-version=7.1-preview.1"
+    $repoCheckUrl = "https://dev.azure.com/$Organization/$([System.Net.WebUtility]::UrlEncode($Project))/_apis/git/repositories/${repoName}?api-version=7.1-preview.1"
     try {
         Invoke-RestMethod -Uri $repoCheckUrl -Headers $headers -Method Get -ErrorAction Stop | Out-Null
     }

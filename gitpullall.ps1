@@ -39,8 +39,8 @@ function Test-RepoEnabled {
         [string]$Token
     )
 
-    $encodedProj = [System.Web.HttpUtility]::UrlEncode($Proj)
-    $url = "https://dev.azure.com/$Org/$encodedProj/_apis/git/repositories/$RepoName?api-version=7.1-preview.1"
+    $encodedProj = [System.Net.WebUtility]::UrlEncode($Proj)
+    $url = "https://dev.azure.com/$Org/$encodedProj/_apis/git/repositories/${RepoName}?api-version=7.1-preview.1"
 
     $headers = @{
         Authorization = "Basic " + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(":$Token"))
